@@ -1,0 +1,40 @@
+{{define "note.html"}}
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>Notes</title>
+		<script src="/static/htmx.min.js"></script>
+		<link rel="stylesheet" href="/static/style.css">
+	</head>
+	<body hx-boost="true">
+		<div class="layout">
+			{{template "sidebar" .}}
+			<main class="main">
+				<button id="sidebar-toggle" class="toggle-btn">&#9776;</button>
+				{{if eq .Note.Permission "edit"}}
+				<form method="post" action="/notes/{{.Note.ID}}" id="note-form" class="note-form">
+					<div class="toolbar">
+						<span>|<span>
+						<a href="/notes/{{.Note.ID}}/share">Share</a>
+						<span>|<span>
+						<button type="submit" style="color: green">Save</button>
+						<span>|<span>
+						<button type="submit" form="delete-form" style="color: red">Delete</button>
+						<span>|<span>
+					</div>
+					<div class="separator"></div>
+					<input name="title" value="{{.Note.Title}}" placeholder="Untitled" class="note-title-input">
+					<textarea name="content" placeholder="Write something...">{{.Note.Content}}</textarea>
+				</form>
+				<form hx-delete="/notes/{{.Note.ID}}" id="delete-form"></form>
+				{{else}}
+				<h1 class="note-title-view">{{.Note.Title}}</h1>
+				<pre class="note-content-view">{{.Note.Content}}</pre>
+				{{end}}
+			</main>
+		</div>
+		<script src="/static/app.js"></script>
+	</body>
+</html>
+{{end}}

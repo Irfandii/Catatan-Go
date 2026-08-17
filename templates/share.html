@@ -1,0 +1,36 @@
+{{define "share.html"}}
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>Share Note</title>
+	<link rel="stylesheet" href="/static/style.css">
+</head>
+<body hx-boost="true">
+	<a href="/notes/{{.NoteID}}">&larr; kembali ke note</a>
+	<h1>Share Note</h1>
+	{{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+
+	<form method="post" action="/notes/{{.NoteID}}/share">
+		<input name="username" placeholder="username" required>
+		<select name="permission">
+			<option value="view">View</option>
+			<option value="edit">Edit</option>
+		</select>
+		<button type="submit">Bagikan</button>
+	</form>
+
+	<ul>
+		{{range .Shares}}
+		<li>
+			{{.Username}} ({{.Permission}})
+			<form method="post" action="/notes/{{$.NoteID}}/unshare" style="display:inline">
+				<input type="hidden" name="username" value="{{.Username}}">
+				<button type="submit">Hapus akses</button>
+			</form>
+		</li>
+		{{end}}
+	</ul>
+</body>
+</html>
+{{end}}

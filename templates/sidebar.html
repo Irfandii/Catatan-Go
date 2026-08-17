@@ -1,0 +1,19 @@
+{{define "sidebar"}}
+<aside class="sidebar" id="sidebar">
+	<div class="sidebar-top">
+		<span class="sidebar-title">Notes</span>
+		<a href="/logout" class="logout-btn">Logout</a>
+	</div>
+	<form method="post" action="/notes">
+		<button type="submit" class="btn-new">+ New note</button>
+	</form>
+	<ul class="note-list">
+		{{range .Notes}}
+		<li>
+			<a href="/notes/{{.ID}}">{{if .Title}}{{.Title}}{{else}}Untitled{{end}}</a>
+			{{if not .Owner}}<span class="badge">--{{.Permission}}--</span>{{end}}
+		</li>
+		{{end}}
+	</ul>
+</aside>
+{{end}}
